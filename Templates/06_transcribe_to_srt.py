@@ -8,6 +8,11 @@
 التشغيل:
     python 06_transcribe_to_srt.py voice.mp3 --out subs.srt
     python 06_transcribe_to_srt.py video.mp4 --model small --language ar
+    python 06_transcribe_to_srt.py voice.wav --out subs.srt --model small --language ar \
+        --prompt "الدوري المصري: المقاولون العرب، مودرن سبورت، إنبي، طلائع الجيش"
+
+نصيحة مهمة عن العربي: الموديلات الصغيرة بتغلط في أسماء الفرق والأعلام.
+بتحسّن النتيجة بشكل واضح لو بعتّه --prompt فيه الأسماء المتوقعة في الكلام.
 
 المتطلبات:
     pip install faster-whisper
@@ -34,9 +39,14 @@ def main() -> None:
     parser.add_argument(
         "--model",
         default="small",
-        help="حجم الموديل: tiny أو base أو small أو medium أو large. الأكبر أدق وأبطأ",
+        help="حجم الموديل: tiny أو base أو small أو medium أو large-v3. الأكبر أدق وأبطأ وأثقل في الرام",
     )
     parser.add_argument("--language", default=None, help="لغة الكلام، مثال: ar أو en. سيبها فاضية وهو هيكتشفها")
+    parser.add_argument(
+        "--prompt",
+        default=None,
+        help="جملة أو أسماء متوقعة في الكلام، بتساعد الموديل يكتب الأسماء صح (مهم جداً في العربي)",
+    )
     args = parser.parse_args()
 
     print("بيحمّل الموديل... (أول مرة بس بياخد وقت)")
@@ -47,6 +57,7 @@ def main() -> None:
         args.input,
         language=args.language,
         vad_filter=True,
+        initial_prompt=args.prompt,
     )
 
     with open(args.out, "w", encoding="utf-8") as f:

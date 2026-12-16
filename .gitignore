@@ -1,0 +1,70 @@
+# ===== أسرار ومفاتيح: ممنوع ترفعها أبداً =====
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.p8
+secrets.json
+secret.json
+credentials.json
+client_secret*.json
+service-account*.json
+**/token
+**/token.txt
+**/*_token
+**/*_token.txt
+**/api_key*
+**/apikeys*
+.netrc
+.htpasswd
+
+# ===== بايثون =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.ipynb_checkpoints/
+
+# ===== نود =====
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# ===== محررات وأنظمة =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== مخرجات وميديا (بتكبر حجم المستودع من غير داعي) =====
+output/
+outputs/
+renders/
+tmp/
+temp/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.srt
+*.ass
+*.vtt
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.psd
+
+# لو عايز تحتفظ بملف ترجمة أو صورة صغيرة مع الكود، اعمل استثناء زي ده:
+# !Templates/samples/example.srt
